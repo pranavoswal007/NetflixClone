@@ -1,0 +1,63 @@
+.auth-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.8) 100%), url('https://assets.nflxext.com/ffe/siteui/vlv3/9d3533b2-0e2b-40b2-95e0-eca7979c7097/233e792c-8ffc-4034-ac02-23b9d0b64d0e/US-en-20240311-popsignuptwoweeks-perspective_alpha_website_small.jpg') no-repeat center center/cover;
+}
+
+.auth-container {
+    background-color: rgba(0, 0, 0, 0.75);
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 60px 68px 40px;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.auth-container h2 {
+    font-size: 2rem;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 4px;
+    border: 0;
+    background: #333;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    background: #454545;
+}
+
+.auth-container .btn {
+    padding: 16px;
+    font-size: 1rem;
+    margin-top: 24px;
+    font-weight: 700;
+}
+
+.auth-footer {
+    margin-top: 50px;
+    color: var(--gray);
+}
+
+.auth-footer a {
+    color: #fff;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.error-msg {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}

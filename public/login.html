@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone - Sign In</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="/" style="text-decoration:none;"><h1 style="color: #E50914; margin: 0; font-size: 2.5rem;">NETFLIX</h1></a>
+            </div>
+        </nav>
+        <div class="auth-container">
+            <h2>Sign In</h2>
+            <div id="errorMsg" class="error-msg"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" id="email" required placeholder="Email or phone number">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" required placeholder="Password">
+                </div>
+                <button type="submit" class="btn btn-red btn-block">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>New to Netflix? <a href="/signup.html">Sign up now</a>.</p>
+            </div>
+        </div>
+    </div>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>
