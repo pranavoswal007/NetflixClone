@@ -24,7 +24,7 @@ exports.addToWatchlist = async (req, res, next) => {
 
     if (global.dbMode === 'json') {
       const db = readDB();
-      const existing = db.watchHistory.find(item => item.user === req.user.id && item.movieId === movieId);
+      const existing = db.watchHistory.find(item => item.user === req.user.id && String(item.movieId) === String(movieId));
       if (existing) {
         return res.status(400).json({ success: false, error: 'Already in watchlist' });
       }
@@ -67,7 +67,7 @@ exports.removeFromWatchlist = async (req, res, next) => {
     
     if (global.dbMode === 'json') {
       const db = readDB();
-      db.watchHistory = db.watchHistory.filter(item => !(item.user === req.user.id && item.movieId === movieId));
+      db.watchHistory = db.watchHistory.filter(item => !(item.user === req.user.id && String(item.movieId) === String(movieId)));
       writeDB(db);
       return res.status(200).json({ success: true, data: {} });
     }

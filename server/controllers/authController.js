@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const { readDB, writeDB } = require('../utils/jsonDb');
 
 const sendTokenResponse = (user, statusCode, res) => {
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+  const token = jwt.sign({ id: user._id, email: user.email }, process.env.JWT_SECRET, {
     expiresIn: '30d'
   });
 

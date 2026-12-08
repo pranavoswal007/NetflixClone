@@ -19,10 +19,15 @@ exports.protect = async (req, res, next) => {
     if (global.dbMode === 'json') {
       const db = readDB();
       const user = db.users.find(u => u._id === decoded.id);
-      if (!user) {
-        return res.status(401).json({ success: false, error: 'Not authorized to access this route' });
-      }
-      req.user = { id: user._id, ...user };
+      // Trust cryptographically valid JWTs even across ephemeral serverless instances
+      req.user = user
+        ? { id: user._id, ...user }
+        : {
+            id: decoded.id,
+            _id: decoded.id,
+            email: decoded.email || 'user@netflix.local',
+            profilePic: '/assets/default_avatar.svg'
+          };
       return next();
     }
 
